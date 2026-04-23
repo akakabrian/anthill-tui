@@ -1,0 +1,69 @@
+/* SimAnt TUI stylesheet */
+
+Screen {
+    background: #0a0a0a;
+}
+
+#main-layout {
+    height: 1fr;
+}
+
+#map-area {
+    width: 80%;
+    height: 100%;
+    border: solid rgb(40,60,40);
+}
+
+#side-panel {
+    width: 20%;
+    height: 100%;
+    border: solid rgb(40,40,60);
+}
+
+CloseupView, ColonyView {
+    background: #0a0a0a;
+    overflow: auto;
+}
+
+#status-panel {
+    height: 40%;
+    border-bottom: solid rgb(40,40,40);
+    padding: 0 1;
+    overflow: auto;
+}
+
+#actions-panel {
+    height: 25%;
+    border-bottom: solid rgb(40,40,40);
+    padding: 0 1;
+    overflow: auto;
+}
+
+#event-log {
+    height: 35%;
+    border-title-color: rgb(80,120,80);
+}
+
+.modal-box {
+    width: 60;
+    height: auto;
+    border: round rgb(80,120,80);
+    background: #1a1a1a;
+    padding: 1 2;
+    align: center middle;
+}
+
+ModalScreen {
+    align: center middle;
+    background: rgba(0,0,0,0.7);
+}
+
+Header {
+    background: rgb(10,30,10);
+    color: rgb(80,160,80);
+}
+
+Footer {
+    background: rgb(10,30,10);
+    color: rgb(60,120,60);
+}

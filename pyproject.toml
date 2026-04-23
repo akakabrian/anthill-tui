@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simant-tui"
+version = "0.1.0"
+description = "SimAnt TUI — terminal ant colony simulator"
+requires-python = ">=3.11"
+dependencies = [
+    "textual>=0.80.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pyright",
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.setuptools.packages.find]
+include = ["simant_tui*"]
+
+[project.scripts]
+simant = "simant_tui.app:SimAntApp"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
