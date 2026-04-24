@@ -1,4 +1,6 @@
 # anthill-tui
+> Inspired by SimAnt (1991, Maxis). Trademarks belong to their respective owners. Unaffiliated fan project.
+
 
 Terminal port of SimAnt (Maxis, 1991) — ant colony simulator in your shell.
 
