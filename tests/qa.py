@@ -20,9 +20,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from textual.pilot import Pilot
 
-from simant_tui.app import SimAntApp, CloseupView, ColonyView, StatusPanel, EventLog
-from simant_tui.sim import World, BLACK, RED, WORKER, SOLDIER, BREEDER, QUEEN, EGG, LARVA
-from simant_tui.screens import HelpScreen, CasteScreen, ConfirmQuitScreen
+from anthill_tui.app import SimAntApp, CloseupView, ColonyView, StatusPanel, EventLog
+from anthill_tui.sim import World, BLACK, RED, WORKER, SOLDIER, BREEDER, QUEEN, EGG, LARVA
+from anthill_tui.screens import HelpScreen, CasteScreen, ConfirmQuitScreen
 
 OUT_DIR = Path(__file__).parent / "out"
 OUT_DIR.mkdir(exist_ok=True)
@@ -174,7 +174,7 @@ async def sc_eggs_laid_on_tick(app: SimAntApp, pilot: Pilot) -> None:
     w.food[BLACK] = 100  # ensure enough food
     initial_eggs = w.colony_count(BLACK, EGG)
     # Run enough ticks for queen to lay
-    from simant_tui.sim import QUEEN_LAY_INTERVAL
+    from anthill_tui.sim import QUEEN_LAY_INTERVAL
     for _ in range(QUEEN_LAY_INTERVAL + 5):
         w.tick()
     eggs_after = w.colony_count(BLACK, EGG)
@@ -184,9 +184,9 @@ async def sc_eggs_laid_on_tick(app: SimAntApp, pilot: Pilot) -> None:
 async def sc_eggs_hatch_into_larvae(app: SimAntApp, pilot: Pilot) -> None:
     """Eggs hatch into larvae after EGG_HATCH_TICKS."""
     w = app.world
-    from simant_tui.sim import EGG_HATCH_TICKS
+    from anthill_tui.sim import EGG_HATCH_TICKS
     # Manually place an egg
-    from simant_tui.sim import Ant
+    from anthill_tui.sim import Ant
     egg = Ant(x=25, y=15, side=BLACK, caste=EGG, hatch_timer=3)
     w.ants.append(egg)
     # Tick until it should hatch
@@ -202,7 +202,7 @@ async def sc_eggs_hatch_into_larvae(app: SimAntApp, pilot: Pilot) -> None:
 async def sc_food_foraging(app: SimAntApp, pilot: Pilot) -> None:
     """Worker moves to food cell and picks it up."""
     w = app.world
-    from simant_tui.sim import FOOD_SEED
+    from anthill_tui.sim import FOOD_SEED
     # Place food adjacent to a worker
     worker = next((a for a in w.ants if a.side == BLACK and a.caste == WORKER), None)
     if worker is None:
@@ -230,12 +230,12 @@ async def sc_pheromone_deposit(app: SimAntApp, pilot: Pilot) -> None:
     if worker is None:
         return
     w.switch_player_ant(worker)
-    from simant_tui.sim import FOOD_SEED
+    from anthill_tui.sim import FOOD_SEED
     worker.carrying_food = FOOD_SEED
     # Move and check pheromone deposited
     w.move_player(0, 0)  # trigger deposit check
     # Pheromone at worker position should be set
-    from simant_tui.sim import PHEROMONE_MAX
+    from anthill_tui.sim import PHEROMONE_MAX
     # After a move, pheromone should have been placed
     # (or at its current position)
     worker.carrying_food = FOOD_SEED
@@ -248,7 +248,7 @@ async def sc_pheromone_deposit(app: SimAntApp, pilot: Pilot) -> None:
 async def sc_pheromone_decay(app: SimAntApp, pilot: Pilot) -> None:
     """Pheromones decay each tick."""
     w = app.world
-    from simant_tui.sim import PHEROMONE_MAX, PHEROMONE_DECAY
+    from anthill_tui.sim import PHEROMONE_MAX, PHEROMONE_DECAY
     w.pheromones[(30, 15)] = PHEROMONE_MAX
     w.tick()
     val = w.pheromones.get((30, 15), 0)
@@ -266,7 +266,7 @@ async def sc_pheromone_zero_removed(app: SimAntApp, pilot: Pilot) -> None:
 async def sc_combat_reduces_hp(app: SimAntApp, pilot: Pilot) -> None:
     """Attacking an enemy reduces enemy HP."""
     w = app.world
-    from simant_tui.sim import Ant, SOLDIER
+    from anthill_tui.sim import Ant, SOLDIER
     # Create two adjacent ants in a tunnel
     w.cells[15][30].terrain = "tunnel"
     w.cells[15][30].is_tunnel = True
@@ -283,7 +283,7 @@ async def sc_combat_reduces_hp(app: SimAntApp, pilot: Pilot) -> None:
 async def sc_combat_kills_and_removes(app: SimAntApp, pilot: Pilot) -> None:
     """Enough damage kills ant and removes from world."""
     w = app.world
-    from simant_tui.sim import Ant, SOLDIER, WORKER
+    from anthill_tui.sim import Ant, SOLDIER, WORKER
     w.cells[15][35].terrain = "tunnel"
     w.cells[15][35].is_tunnel = True
     attacker = Ant(x=35, y=15, side=BLACK, caste=SOLDIER)
@@ -352,7 +352,7 @@ async def sc_status_panel_updates(app: SimAntApp, pilot: Pilot) -> None:
 async def sc_red_colony_has_ai(app: SimAntApp, pilot: Pilot) -> None:
     """Red AI ticks every AI_TICK_INTERVAL; red ants can move."""
     w = app.world
-    from simant_tui.sim import AI_TICK_INTERVAL
+    from anthill_tui.sim import AI_TICK_INTERVAL
     red_workers = [a for a in w.ants if a.side == RED and a.caste == WORKER]
     if not red_workers:
         return
@@ -378,7 +378,7 @@ async def sc_state_snapshot(app: SimAntApp, pilot: Pilot) -> None:
 async def sc_render_line_no_crash(app: SimAntApp, pilot: Pilot) -> None:
     """CloseupView render_line produces valid Strips for all rows."""
     view = app.query_one(CloseupView)
-    from simant_tui.app import CLOSEUP_H
+    from anthill_tui.app import CLOSEUP_H
     for y in range(CLOSEUP_H + 2):
         strip = view.render_line(y)
         segs = list(strip)
@@ -388,7 +388,7 @@ async def sc_render_line_no_crash(app: SimAntApp, pilot: Pilot) -> None:
 async def sc_colony_render_no_crash(app: SimAntApp, pilot: Pilot) -> None:
     """ColonyView render_line works for all rows (tested directly, not via display toggle)."""
     view = app.query_one(ColonyView)
-    from simant_tui.sim import WORLD_H
+    from anthill_tui.sim import WORLD_H
     for y in range(WORLD_H + 2):
         strip = view.render_line(y)
         segs = list(strip)
@@ -397,7 +397,7 @@ async def sc_colony_render_no_crash(app: SimAntApp, pilot: Pilot) -> None:
 
 async def sc_unknown_caste_no_crash(app: SimAntApp, pilot: Pilot) -> None:
     """Unknown caste/side combo uses fallback style (magenta) without crashing."""
-    from simant_tui.tiles import ant_style, ant_glyph
+    from anthill_tui.tiles import ant_style, ant_glyph
     style = ant_style("unknown_caste", 99)
     glyph = ant_glyph("unknown_caste", 99)
     assert glyph == "?", f"expected '?', got {glyph!r}"
@@ -407,7 +407,7 @@ async def sc_unknown_caste_no_crash(app: SimAntApp, pilot: Pilot) -> None:
 
 async def sc_dataclass_identity(app: SimAntApp, pilot: Pilot) -> None:
     """eq=False: two ants with same fields are not equal."""
-    from simant_tui.sim import Ant
+    from anthill_tui.sim import Ant
     a1 = Ant(x=5, y=5, side=BLACK, caste=WORKER)
     a2 = Ant(x=5, y=5, side=BLACK, caste=WORKER)
     assert a1 is not a2

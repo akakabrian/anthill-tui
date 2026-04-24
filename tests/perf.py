@@ -29,7 +29,7 @@ def _timer(fn, runs: int = 100) -> float:
 
 
 def bench_sim_tick() -> None:
-    from simant_tui.sim import World, BLACK, RED, WORKER, SOLDIER, Ant
+    from anthill_tui.sim import World, BLACK, RED, WORKER, SOLDIER, Ant
 
     w = World(seed=42)
     # Populate with more ants
@@ -55,7 +55,7 @@ def bench_sim_tick() -> None:
 
 
 def bench_closeup_render() -> None:
-    from simant_tui.app import CloseupView, SimAntApp, CLOSEUP_H
+    from anthill_tui.app import CloseupView, SimAntApp, CLOSEUP_H
     import asyncio
 
     async def run() -> float:
@@ -76,8 +76,8 @@ def bench_closeup_render() -> None:
 
 
 def bench_colony_render() -> None:
-    from simant_tui.app import ColonyView, SimAntApp
-    from simant_tui.sim import WORLD_H
+    from anthill_tui.app import ColonyView, SimAntApp
+    from anthill_tui.sim import WORLD_H
     import asyncio
 
     async def run() -> float:
@@ -98,7 +98,7 @@ def bench_colony_render() -> None:
 
 
 def bench_pheromone_decay() -> None:
-    from simant_tui.sim import World, PHEROMONE_MAX
+    from anthill_tui.sim import World, PHEROMONE_MAX
 
     w = World(seed=42)
     # Fill 1000 pheromones
@@ -112,7 +112,7 @@ def bench_pheromone_decay() -> None:
 
 
 def bench_bfs_pathfind() -> None:
-    from simant_tui.sim import World, FOOD_SEED
+    from anthill_tui.sim import World, FOOD_SEED
 
     w = World(seed=42)
     # Place food far from start

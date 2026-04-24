@@ -26,5 +26,5 @@ perf: venv
 	$(PY) tests/perf.py
 
 clean:
-	rm -rf $(VENV) __pycache__ simant_tui/__pycache__ \
-	       simant_tui.egg-info tests/__pycache__ tests/out/*.svg
+	rm -rf $(VENV) __pycache__ anthill_tui/__pycache__ \
+	       anthill_tui.egg-info tests/__pycache__ tests/out/*.svg

@@ -13,7 +13,7 @@ def main() -> None:
                         help="Random seed for reproducible worlds")
     args = parser.parse_args()
 
-    from simant_tui.app import SimAntApp
+    from anthill_tui.app import SimAntApp
     app = SimAntApp(seed=args.seed)
     try:
         app.run()

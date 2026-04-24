@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "simant-tui"
+name = "anthill-tui"
 version = "0.1.0"
 description = "SimAnt TUI — terminal ant colony simulator"
 requires-python = ">=3.11"
@@ -20,10 +20,10 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["simant_tui*"]
+include = ["anthill_tui*"]
 
 [project.scripts]
-simant = "simant_tui.app:SimAntApp"
+simant = "anthill_tui.app:SimAntApp"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

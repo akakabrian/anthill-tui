@@ -1,4 +1,4 @@
-# simant-tui
+# anthill-tui
 
 Terminal port of SimAnt (Maxis, 1991) — ant colony simulator in your shell.
 
@@ -75,9 +75,9 @@ Black colony = dark gray glyphs. Red colony = red glyphs. Player ant highlighted
 
 See `DECISIONS.md` for full design rationale.
 
-- `simant_tui/sim.py` — pure-Python engine (world, ants, pheromones, BFS AI)
-- `simant_tui/app.py` — Textual TUI (CloseupView, ColonyView, StatusPanel)
-- `simant_tui/tiles.py` — glyph/style tables with 2-glyph terrain patterns
-- `simant_tui/screens.py` — modal screens (Help, Caste, ConfirmQuit)
+- `anthill_tui/sim.py` — pure-Python engine (world, ants, pheromones, BFS AI)
+- `anthill_tui/app.py` — Textual TUI (CloseupView, ColonyView, StatusPanel)
+- `anthill_tui/tiles.py` — glyph/style tables with 2-glyph terrain patterns
+- `anthill_tui/screens.py` — modal screens (Help, Caste, ConfirmQuit)
 - `tests/qa.py` — 29-scenario Pilot harness
 - `tests/perf.py` — hot-path benchmarks

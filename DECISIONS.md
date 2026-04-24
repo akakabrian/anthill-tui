@@ -21,7 +21,7 @@ SimCity-tui 2-view layout) were read for architecture patterns only.
 
 ### Engine
 
-Pure-Python clean-room in `simant_tui/sim.py`.
+Pure-Python clean-room in `anthill_tui/sim.py`.
 Grid is `world[y][x]` → `Cell` object. Two coordinate spaces share the same
 underlying world; the close-up view is windowed onto it.
 
